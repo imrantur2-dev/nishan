@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "@fontsource/oranienbaum/400.css";
+@import "@fontsource-variable/onest/wght.css";
+
+/* ===== ДИЗАЙН-ТОКЕНЫ: цвета, шрифты и скругления меняются здесь ===== */
+@theme {
+  --color-paper: #f9f6f2;
+  --color-sand: #efe7db;
+  --color-wine: #700318;
+  --color-wine-deep: #560212;
+  --color-gold: #c5a059;
+  --color-ink: #181818;
+  --color-muted: #6b625a;
+
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+  --font-display: "Oranienbaum", Georgia, serif;
+
+  --radius-card: 14px;
+  --radius-sheet: 22px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, label { cursor: pointer; }
+  button { touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--color-wine); outline-offset: 2px; }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+}
+
+@layer components {
+  .btn {
+    @apply flex h-13 w-full items-center justify-center gap-2 rounded-full bg-wine px-6 text-base font-semibold text-paper transition-colors hover:bg-wine-deep active:bg-wine-deep;
+  }
+  .btn-line {
+    @apply flex h-13 w-full items-center justify-center gap-2 rounded-full border border-gold px-6 text-base font-medium text-ink transition-colors hover:bg-sand active:bg-sand;
+  }
+  .chip {
+    @apply flex h-11 shrink-0 items-center gap-2 rounded-full border border-gold/60 bg-paper px-4 text-[15px] whitespace-nowrap transition-colors active:bg-sand;
+  }
+  .chip[aria-pressed="true"] { @apply border-wine bg-wine text-paper; }
+  .field {
+    @apply h-13 w-full rounded-xl border border-gold/60 bg-white px-4 text-base outline-none placeholder:text-muted focus:border-wine focus:ring-1 focus:ring-wine;
+  }
+}
+
+/* Живой флакон: приближение и блик, как от поворота стекла в руке */
+.flacon { overflow: hidden; }
+.flacon img { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.flacon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.38) 50%, transparent 58%);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+.flacon:active img { transform: scale(1.06); }
+.flacon:active::after { transform: translateX(100%); transition: transform 0.8s ease-out; }
+@media (hover: hover) {
+  .flacon:hover img { transform: scale(1.06); }
+  .flacon:hover::after { transform: translateX(100%); transition: transform 0.8s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flacon img, .flacon::after { transition: none !important; transform: none !important; }
+  .flacon::after { display: none; }
+}
